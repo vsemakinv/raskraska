@@ -1,8 +1,8 @@
 // Работа без интернета: сначала сеть, при её отсутствии сохранённая копия
-const C = 'raskraska-v2', FONT = 'https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap';
+const C = 'raskraska-v3', FONT = 'https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap';
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(C);
-  await c.addAll(['./', 'style.css?v=2', 'pics.js?v=2', 'sound.js?v=2', 'app.js?v=2', 'icon-180.png', 'icon-512.png', 'manifest.webmanifest'].map(u => new Request(u, { cache: 'reload' })));
+  await c.addAll(['./', 'style.css?v=3', 'pics.js?v=3', 'sound.js?v=3', 'app.js?v=3', 'icon-180.png', 'icon-512.png', 'manifest.webmanifest'].map(u => new Request(u, { cache: 'reload' })));
   try { const r = await fetch(FONT), t = await r.clone().text(); await c.put(FONT, r); await c.addAll([...new Set([...t.matchAll(/url\((https:[^)]+)\)/g)].map(m => m[1]))]); } catch {}
   self.skipWaiting();
 })()));
